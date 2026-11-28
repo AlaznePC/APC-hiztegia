@@ -52,24 +52,6 @@ export interface AditzGehigarria {
     texto: string
 }
 
-export const HITZ_MOTAK = {
-  IZEN_ARRUNTA: 'izenArrunta',
-  IZEN_BEREZIA: 'izenBerezia',
-} as const;
-
-export type HitzMota = (typeof HITZ_MOTAK)[keyof typeof HITZ_MOTAK];
-
-export const HITZ_MOTA_ETIKETAK: Record<HitzMota, string> = {
-  [HITZ_MOTAK.IZEN_ARRUNTA]: 'Izen arrunta',
-  [HITZ_MOTAK.IZEN_BEREZIA]: 'Izen berezia',
-};
-
-export interface DeklinabideHitza {
-  eu: string;
-  mota: HitzMota;
-  bizigabe: boolean;
-}
-
 
 export interface FormaDeklinatua {
   valido: boolean;
@@ -84,6 +66,37 @@ export interface ResultadoExamen {
 }
 
 
+export type Zenbakia = 'singularra' | 'plurala';
+
+export const HITZ_MOTAK = {
+  IZEN_ARRUNTA: 'izenArrunta',
+  IZEN_BEREZIA: 'izenBerezia',
+  PERTSONA_IZEN_ORDAINA: 'pertsonaIzenOrdaina',
+  ERAKUSLEA: 'erakuslea',
+} as const;
+
+export type HitzMota = (typeof HITZ_MOTAK)[keyof typeof HITZ_MOTAK];
+
+export const HITZ_MOTA_ETIKETAK: Record<HitzMota, string> = {
+  [HITZ_MOTAK.IZEN_ARRUNTA]: 'Izen arrunta',
+  [HITZ_MOTAK.IZEN_BEREZIA]: 'Izen berezia',
+  [HITZ_MOTAK.PERTSONA_IZEN_ORDAINA]: 'Pertsona-izenordaina',
+  [HITZ_MOTAK.ERAKUSLEA]: 'Erakuslea',
+};
+
+export interface DeklinabideHitza {
+  id?: string;
+  eu: string;
+  mota: HitzMota;
+  bizigabe?: boolean;
+  leku?: boolean;
+  denbora?: boolean;
+  zenbakagarria?: boolean;
+  nork_baimendua?: boolean;
+  hartzaile_baimendua?: boolean;
+  tresna_garraioa?: boolean;
+  zenbakia?: Zenbakia;
+}
 
 export const PERTSONA_IZEN_ORDAINAK: readonly DeklinabideHitza[] = [
   { eu: 'ni', mota: HITZ_MOTAK.PERTSONA_IZEN_ORDAINA, bizigabe: false, zenbakia: 'singularra' },
@@ -101,4 +114,3 @@ export const ERAKUSLEAK: readonly DeklinabideHitza[] = [
   { eu: 'horiek', mota: HITZ_MOTAK.ERAKUSLEA, bizigabe: false, zenbakia: 'plurala' },
   { eu: 'haiek', mota: HITZ_MOTAK.ERAKUSLEA, bizigabe: false, zenbakia: 'plurala' },
 ] as const;
-

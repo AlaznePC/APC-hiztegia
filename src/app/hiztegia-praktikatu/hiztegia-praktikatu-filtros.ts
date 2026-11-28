@@ -18,14 +18,15 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
   nPalabras = 0;
   modoExamen = false;
   nPalabrasExamen = 5;
+  mostrarInfoExamen = false;
 
 
   readonly formatearFecha = formatearFecha;
-  @Output() empezar = new EventEmitter<{ palabras: Hitz[]; modo: string; modoExamen: boolean}>();
+  @Output() empezar = new EventEmitter<{ palabras: Hitz[]; modo: string; modoExamen: boolean }>();
 
   @ViewChild('panelFiltros') panelFiltros!: ElementRef<HTMLElement>;
 
-  constructor(public readonly serviceHiztegia: ServiceHiztegia) {}
+  constructor(public readonly serviceHiztegia: ServiceHiztegia) { }
 
   ngAfterViewInit(): void {
     this.panelFiltros.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -82,18 +83,17 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
     this.nPalabras = agruparPorEu(this.palabrasFiltradas).length;
   }
 
-  get palabrasRealesExamen(): number{
+  get palabrasRealesExamen(): number {
     return Math.min(this.nPalabras, Math.max(1, this.nPalabrasExamen || 10))
   }
 
   public iniciarPractica(): void {
-    var listaPalabras: Hitz[] = agruparPorEu(this.palabrasFiltradas)
-    
-    if (this.modoExamen) {
-    const limite = Math.min(this.nPalabras, Math.max(1, this.nPalabrasExamen || 10));
-    listaPalabras = shuffle(listaPalabras).slice(0, limite);
-  }
+    let listaPalabras: Hitz[] = agruparPorEu(this.palabrasFiltradas);
 
-    this.empezar.emit({ palabras: listaPalabras, modo: this.modo, modoExamen: this.modoExamen});
+    if (this.modoExamen) {
+      listaPalabras = shuffle(listaPalabras).slice(0, this.palabrasRealesExamen);
+    }
+
+    this.empezar.emit({ palabras: listaPalabras, modo: this.modo, modoExamen: this.modoExamen });
   }
 }

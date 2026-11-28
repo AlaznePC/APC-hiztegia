@@ -35,34 +35,57 @@
             </select>
         </div>
     </div>
-    <div class="border rounded p-2 d-flex align-items-center justify-content-between gap-3 w-auto mx-auto">
-    <div class="form-check mb-0 text-nowrap">
-        <input 
-            id="modoExamen" 
-            class="form-check-input" 
-            type="checkbox" 
-            [(ngModel)]="modoExamen">
-        <label class="form-check-label" for="modoExamen">
-            Modo Examen
-        </label>
+    <div class="border rounded p-2 d-flex flex-column gap-2 w-auto mx-auto" style="max-width: 520px;">
+        <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+            <div class="form-check mb-0 text-nowrap d-flex align-items-center gap-1">
+                <input
+                    id="modoExamen"
+                    class="form-check-input"
+                    type="checkbox"
+                    [(ngModel)]="modoExamen"
+                    (ngModelChange)="!$event && (mostrarInfoExamen = false)">
+                <label class="form-check-label" for="modoExamen">
+                    Modo Examen
+                </label>
+                <button
+                    type="button"
+                    class="btn btn-link btn-sm p-0 text-secondary text-decoration-none"
+                    (click)="mostrarInfoExamen = !mostrarInfoExamen"
+                    [attr.aria-expanded]="mostrarInfoExamen"
+                    aria-label="Qué significa Modo Examen"
+                    title="Selecciona un número limitado de palabras al azar según los filtros">
+                    <i class="bi bi-info-circle"></i>
+                    @if (!mostrarInfoExamen) {
+                        <span class="small">(?)</span>
+                    }
+                </button>
+            </div>
+
+            @if (modoExamen) {
+            <label class="input-group input-group-sm w-auto fw-semibold">
+                <span class="input-group-text">Zenbat Hitzak?</span>
+                <input class="form-control" type="number" min="1" [max]="nPalabras" step="1"
+                    [(ngModel)]="nPalabrasExamen" />
+            </label>
+            }
+        </div>
+
+        @if (mostrarInfoExamen) {
+        <div class="small text-muted bg-light rounded p-2 border-top">
+            <ul>
+            <li>Elige una selección <strong>aleatoria</strong> de palabras según tus filtros actuales hasta el límite indicado.</li>
+            <li>Si fallas tus tres intentos, la palabra se quita de la lista.</li>
+            <li>Al final se muestra una lista con las acertadas y las falladas, y se muestra la nota</li>
+    </ul> </div>
+        }
     </div>
-    
-    @if (modoExamen) {
-    <label class="input-group input-group-sm w-auto fw-semibold">
-        <span class="input-group-text">Zenbat Hitzak?</span>
-        <input class="form-control" type="number" min="1" [max]="nPalabras" step="1"
-            [(ngModel)]="nPalabrasExamen" />
-    </label>
-    }
-</div>
 
-
-<div class="text-center pb-2 pt-5">
-    @if (modoExamen) {
-        <p class="mb-1">Palabras en el examen: <strong>{{ palabrasRealesExamen }}</strong></p>
-    }
-    <p class="mb-0">Número de palabras{{ modoExamen ? ' disponibles' : '' }}: <strong>{{ nPalabras }}</strong></p>
-</div>
+    <div class="text-center pb-2 pt-5">
+        @if (modoExamen) {
+            <p class="mb-1">Palabras en el examen: <strong>{{ palabrasRealesExamen }}</strong></p>
+        }
+        <p class="mb-0">Número de palabras{{ modoExamen ? ' disponibles' : '' }}: <strong>{{ nPalabras }}</strong></p>
+    </div>
 
     @if (nPalabras > 0) {
     <button class="btn btn-danger w-100" (click)="iniciarPractica()">Hasi</button>
