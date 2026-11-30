@@ -2,11 +2,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServiceHiztegia } from '../hiztegiService';
 import { DeklinabideHitza, PERTSONA_IZEN_ORDAINAK, ERAKUSLEAK, HITZ_MOTAK } from '../hiztegia';
-<<<<<<< HEAD
 import { shuffle } from '../utilidades';
-=======
-import {shuffle} from '../utilidades';
->>>>>>> main
 import {
   esCombinacionValida,
   KASUAK,
@@ -62,22 +58,14 @@ export class DeklinabideaFiltros implements OnInit {
   }
 
   private getId(hitza: DeklinabideHitza): string {
-<<<<<<< HEAD
     if (hitza.id) {
       return hitza.id;
     }
-=======
->>>>>>> main
     const euNormalizado = hitza.eu.trim().toLowerCase();
     const zenbakia = hitza.zenbakia ?? '';
     return `${hitza.mota}:${euNormalizado}:${zenbakia}`;
   }
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> main
   private getZenbakiaFijo(hitza: DeklinabideHitza): Zenbakia | null {
     if (hitza.mota === HITZ_MOTAK.IZEN_BEREZIA) {
       return 'mugagabea';
@@ -212,7 +200,6 @@ export class DeklinabideaFiltros implements OnInit {
     if (this.kasuakAEstudiar.length === 0 || this.hitzakAEstudiar.length === 0) {
       return 0;
     }
-<<<<<<< HEAD
 
     const objetivoPorKasu = Math.max(3, this.nPractica || 3);
     let total = 0;
@@ -232,18 +219,6 @@ export class DeklinabideaFiltros implements OnInit {
 
   private generarEjercicios(): PraktikaItem[] {
     const cantidad = Math.max(3, this.nPractica || 3);
-=======
-    const cantidad = Math.max(1, this.nPractica || 1);
-    return this.construirListaEjercicios(
-      this.hitzakAEstudiar,
-      this.kasuakAEstudiar,
-      cantidad
-    ).length;
-  }
-
-  private generarEjercicios(): PraktikaItem[] {
-    const cantidad = Math.max(1, this.nPractica || 1);
->>>>>>> main
     return this.construirListaEjercicios(
       this.hitzakAEstudiar,
       this.kasuakAEstudiar,
