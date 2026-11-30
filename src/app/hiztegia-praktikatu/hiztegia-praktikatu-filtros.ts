@@ -84,7 +84,7 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
   }
 
   get palabrasRealesExamen(): number {
-    return Math.min(this.nPalabras, Math.max(1, this.nPalabrasExamen || 10))
+    return Math.min(this.nPalabras, Math.max(1, this.nPalabrasExamen || 5));
   }
 
   public iniciarPractica(): void {

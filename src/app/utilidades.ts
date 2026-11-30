@@ -85,3 +85,25 @@ export function shuffle<T>(items: readonly T[]): T[] {
   }
   return copia;
 }
+
+export const PALABRAS_RECIENTES = 10;
+
+export function elegirSinRepetir<T>(pendientes: T[], recientes: T[], max = PALABRAS_RECIENTES): T {
+  const lista = shuffle(pendientes);
+  const ventana = Math.min(Math.max(0, max), Math.max(0, pendientes.length - 1));
+  const noElegir = ventana > 0 ? recientes.slice(-ventana) : [];
+  for(const palabra of lista) {
+    if(!noElegir.includes(palabra)) {
+      return palabra;
+    }
+  }
+  return lista[0];
+}
+
+export function recordarReciente<T>(recientes: T[], elemento: T, max = PALABRAS_RECIENTES): T[] {
+  recientes.push(elemento);
+  while(recientes.length > max) {
+    recientes.shift();
+  }
+  return recientes;
+}

@@ -17,7 +17,7 @@ Empecé este proyecto por mi cuenta para practicar euskera. Las herramientas que
 
 ## Funcionalidades
 
-- **Hiztegia Praktikatu:** ejercicios en euskera o castellano, filtrados por nivel, curso y fecha. Acepta los distintos significados y variantes de una palabra.
+- **Hiztegia Praktikatu:** ejercicios en euskera o castellano, filtrados por nivel, curso y fecha. Acepta los distintos significados y variantes de una palabra. Incluye un **modo examen**: eliges cuántas palabras (se seleccionan al azar entre las filtradas), tienes tres intentos por palabra sin repetir las falladas, y al final ves tu nota y la lista de aciertos y fallos.
 - **Hiztegia:** consulta del vocabulario con filtros y búsqueda por euskera, variantes, castellano, nivel o fecha.
 - **Aditzak Praktikatu:** práctica de verbos trinkoak y auxiliares, con selección de verbos y tiempos (presente y pasado) y opción de excluir las formas de hi/hik.
 - **Aditza Taulak:** tablas de conjugación, con opción de cambiar el orden ni/zu y ocultar las formas de hi/hik.

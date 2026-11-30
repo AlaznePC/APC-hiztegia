@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { NorNork, Trinkoa } from '../hiztegia';
 import type { Aditza } from './aditzak-praktikatu';
 import { ServiceHiztegia } from '../hiztegiService';
+import { elegirSinRepetir, recordarReciente } from '../utilidades';
 
 @Component({
   imports: [FormsModule],
@@ -29,14 +30,8 @@ export class AditzakPraktikatuPractica implements OnInit {
   textoAcierto = '';
   pronombreAPracticar = '';
   classTextoAcierto = 'text-center';
-  /* readonly verbosNorNork = ['gonbidatu', 'maite', 'ikusi', 'izendatu', 'ikastera animatu'];
-  readonly gauzakPoseerSingular = ['buruko mina', 'etxe handi bat', 'telefonoa', 'denbora asko', 'arazo bat'];
-  readonly gauzakPoseerPlural = ['hiru txakurra', 'lagun asko', 'galdera batzuk', 'giltza guztiak', 'liburu berriak'];
-  readonly gauzakLlevarSingular = ['ogia', 'gutun bat', 'ura', 'tarta handi bat', 'kotxea', 'gazta asko', 'poltsa', 'maleta'];
-  readonly gauzakLlevarPlural = ['liburuak', 'bi maleta', 'opariak', 'lagunak', 'umeak', 'loreak'];
-  readonly gauzakSaberSingular = ['erantzuna', 'euskara', 'sekretua', 'kanta hori', 'egia'];
-  readonly gauzakSaberPlural = ['abezti guztiak', 'hitz asko', 'hiru hizkuntza', 'istorio asko', 'lagunen izenak', 'aditz hauek', 'euskal kantu asko', 'hitz berriak', 'galdera guztien erantzunak', 'aditz hauek'];
- */
+  recientes: Aditza[] = [];  
+
   constructor(public readonly serviceHiztegia: ServiceHiztegia) {}
 
   private ejemplos(aditza: string, objektu: 'singularra' | 'plurala' | null = null): string[] {
@@ -56,9 +51,9 @@ export class AditzakPraktikatuPractica implements OnInit {
       return;
     }
 
-    const indice = Math.trunc(Math.random() * this.aditzakPendientes.length);
-    this.palabraSeleccionada = this.aditzakPendientes[indice];
-    if ('pertsona' in this.palabraSeleccionada) {
+      this.palabraSeleccionada = elegirSinRepetir(this.aditzakPendientes, this.recientes);
+      this.recientes = recordarReciente(this.recientes, this.palabraSeleccionada);
+      if ('pertsona' in this.palabraSeleccionada) {
       this.modo = 'trikoa';
     } else if ('nor' in this.palabraSeleccionada && 'nork' in this.palabraSeleccionada) {
       this.modo = 'norNork';
@@ -71,7 +66,7 @@ export class AditzakPraktikatuPractica implements OnInit {
     this.classTextoAcierto = 'text-center';
     this.acertado = false;
     this.fraseAAcertar = [];
-     this.textoAMostrar();
+    this.textoAMostrar();
     this.vaciarAmbos();
     this.enfocarInput(); 
 

@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Hitz, ResultadoExamen } from '../hiztegia';
-import { esCorrecta } from '../utilidades';
+import { elegirSinRepetir, esCorrecta, recordarReciente } from '../utilidades';
 
 const palabraVacia = (): Hitz => ({ eu: '', es: [], maila: '', ikasturtea: 0, data: '' });
 
@@ -27,6 +27,7 @@ export class HiztegiaPraktikatuPractica implements OnInit {
   solucion = '';
   falladas = 0;
   listaAciertosYFallos: ResultadoExamen[] = [];
+  recientes: Hitz[] = [];
   @Output() reset = new EventEmitter<void>();
 
   ngOnInit(): void {
@@ -71,8 +72,8 @@ export class HiztegiaPraktikatuPractica implements OnInit {
     if (this.palabrasAEstudiar.length === 0) {
       return;
     }
-    const indice = Math.trunc(Math.random() * this.palabrasAEstudiar.length);
-    this.palabraSeleccionada = this.palabrasAEstudiar[indice];
+    this.palabraSeleccionada = elegirSinRepetir(this.palabrasAEstudiar, this.recientes);
+    this.recientes= recordarReciente(this.recientes, this.palabraSeleccionada);
     this.intentos = 3;
     this.textoAcierto = '';
     this.classTextoAcierto = 'text-center';
@@ -92,7 +93,7 @@ export class HiztegiaPraktikatuPractica implements OnInit {
       : [this.palabraSeleccionada.eu, ...(this.palabraSeleccionada.eu_alt ?? [])];
     this.acertado = esCorrecta(aceptadas, this.palabraIntroducida);
 
-          if (this.acertado) {
+    if (this.acertado) {
       this.textoAcierto = '<strong>Oso ondo!</strong><br>';
       this.solucion = this.respuestaTotal;
       this.classTextoAcierto = 'text-center text-success fw-bold fs-2';
