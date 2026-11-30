@@ -77,6 +77,7 @@ export function agruparPorEu(palabras: Hitz[]): Hitz[] {
   return [...mapa.values()];
 }
 
+<<<<<<< HEAD
 export function shuffle<T>(items: readonly T[]): T[] {
   const copia = [...items];
   for (let i = copia.length - 1; i > 0; i--) {
@@ -107,3 +108,13 @@ export function recordarReciente<T>(recientes: T[], elemento: T, max = PALABRAS_
   }
   return recientes;
 }
+=======
+export function shuffle<T>(array: readonly T[]): T[] {
+    const copia = [...array];
+    for (let i = copia.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+  }
+>>>>>>> main

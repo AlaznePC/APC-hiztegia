@@ -80,7 +80,11 @@ export type HitzMota = (typeof HITZ_MOTAK)[keyof typeof HITZ_MOTAK];
 export const HITZ_MOTA_ETIKETAK: Record<HitzMota, string> = {
   [HITZ_MOTAK.IZEN_ARRUNTA]: 'Izen arrunta',
   [HITZ_MOTAK.IZEN_BEREZIA]: 'Izen berezia',
+<<<<<<< HEAD
   [HITZ_MOTAK.PERTSONA_IZEN_ORDAINA]: 'Pertsona-izenordaina',
+=======
+  [HITZ_MOTAK.PERTSONA_IZEN_ORDAINA]: 'Pertsona izen ordaina',
+>>>>>>> main
   [HITZ_MOTAK.ERAKUSLEA]: 'Erakuslea',
 };
 
@@ -88,6 +92,7 @@ export interface DeklinabideHitza {
   id?: string;
   eu: string;
   mota: HitzMota;
+<<<<<<< HEAD
   bizigabe?: boolean;
   leku?: boolean;
   denbora?: boolean;
@@ -98,6 +103,22 @@ export interface DeklinabideHitza {
   zenbakia?: Zenbakia;
 }
 
+=======
+  bizigabe: boolean;
+  leku?: boolean;
+  zenbakia?: 'singularra' | 'plurala';
+}
+
+
+export interface FormaDeklinatua {
+  valido: boolean;
+  raiz: string;
+  sufijo: string;
+  completa: string;
+}
+
+
+>>>>>>> main
 export const PERTSONA_IZEN_ORDAINAK: readonly DeklinabideHitza[] = [
   { eu: 'ni', mota: HITZ_MOTAK.PERTSONA_IZEN_ORDAINA, bizigabe: false, zenbakia: 'singularra' },
   { eu: 'hi', mota: HITZ_MOTAK.PERTSONA_IZEN_ORDAINA, bizigabe: false, zenbakia: 'singularra' },
@@ -113,4 +134,9 @@ export const ERAKUSLEAK: readonly DeklinabideHitza[] = [
   { eu: 'hauek', mota: HITZ_MOTAK.ERAKUSLEA, bizigabe: false, zenbakia: 'plurala' },
   { eu: 'horiek', mota: HITZ_MOTAK.ERAKUSLEA, bizigabe: false, zenbakia: 'plurala' },
   { eu: 'haiek', mota: HITZ_MOTAK.ERAKUSLEA, bizigabe: false, zenbakia: 'plurala' },
+<<<<<<< HEAD
 ] as const;
+=======
+] as const;
+
+>>>>>>> main

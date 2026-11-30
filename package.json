@@ -1,13 +1,19 @@
 {
   "name": "apc-hiztegia",
+<<<<<<< HEAD
   "version": "3.4.0",
+=======
+  "version": "3.3.0",
+>>>>>>> main
   "type": "module",
   "scripts": {
     "build": "ng build --configuration production",
     "ng": "ng",
     "start": "ng serve",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "prestart": "node scripts/generar-version.mjs",
+    "prebuild": "node scripts/generar-version.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

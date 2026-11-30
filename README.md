@@ -17,6 +17,7 @@ Empecé este proyecto por mi cuenta para practicar euskera. Las herramientas que
 
 ## Funcionalidades
 
+<<<<<<< HEAD
 - **Hiztegia Praktikatu:** ejercicios en euskera o castellano, filtrados por nivel, curso y fecha. Acepta los distintos significados y variantes de una palabra. Incluye un **modo examen**: eliges cuántas palabras (se seleccionan al azar entre las filtradas), tienes tres intentos por palabra sin repetir las falladas, y al final ves tu nota y la lista de aciertos y fallos.
 - **Hiztegia:** consulta del vocabulario con filtros y búsqueda por euskera, variantes, castellano, nivel o fecha.
 - **Aditzak Praktikatu:** práctica de verbos trinkoak y auxiliares, con selección de verbos y tiempos (presente y pasado) y opción de excluir las formas de hi/hik.
@@ -25,6 +26,16 @@ Empecé este proyecto por mi cuenta para practicar euskera. Las herramientas que
 - **Deklinabide Taulak:** tablas de declinación por caso y número para nombres comunes y propios, pronombres personales y demostrativos.
 - **Administración:** acceso mediante ruta privada para cuentas autorizadas, con gestión completa del vocabulario (añadir, editar, borrar y filtrar). El acceso de escritura está protegido por las políticas RLS de Supabase.
 - **Info:** guía de uso y formulario para reportar errores en el pie de la aplicación.
+=======
+- **Hiztegia Praktikatu:** ejercicios en euskera o castellano, filtrados por nivel, curso y fecha. Acepta los distintos significados y variantes de una palabra; al mezclar cursos agrupa las entradas con la misma palabra en euskera.
+- **Hiztegia:** consulta del vocabulario con filtros por nivel, curso y fecha, y búsqueda por euskera, variantes, castellano, nivel o fecha. Muestra significados, notas y variantes cuando están disponibles.
+- **Aditzak Praktikatu:** práctica de verbos trinkoak y auxiliares. Permite seleccionar verbos y tiempos (presente y pasado), seleccionar todos los trinkoak y excluir las formas de **hi/hik**.
+- **Aditza Taulak:** consulta de tablas de conjugación. Permite cambiar el orden de **ni/zu** y ocultar las formas **hi/hik**.
+- **Deklinabide Praktikatu:** práctica de declinación de nombres en los casos gramaticales, relacionales y de lugar.
+- **Deklinabide Taulak:** consulta de tablas de declinación por caso y número, con formas para nombres comunes y propios, pronombres personales y demostrativos.
+- **Administración:** en `/menuAdmin`, las cuentas autorizadas pueden iniciar sesión y gestionar el vocabulario (añadir, editar, borrar y filtrar palabras). Al añadir una palabra se selecciona el día y mes de la clase; al editarla se conserva su fecha. El acceso de escritura está protegido también por las políticas RLS de Supabase.
+- **Info:** guía de uso y formulario para reportar errores disponible en el pie de la aplicación.
+>>>>>>> main
 
 ## Tecnologías
 

@@ -31,7 +31,11 @@ const KASU_LEKUZKOAK: Kasua[] = ['non', 'nondik', 'nora', 'norantz', 'noraino', 
 const KASU_BIZIDUNAK: Kasua[] = [
   'norengan', 'norengandik', 'norengana', 'norenganantz', 'norenganaino'
 ];
+<<<<<<< HEAD
 const KASU_DENBORAZKOAK: readonly Kasua[] = ['non', 'nondik', 'nongo', 'noraino'];
+=======
+
+>>>>>>> main
 const KASU_LEKUZKO_MUGIMENDU_ETA_KOKAPENA: readonly Kasua[] = [
   "non",
   "nondik",
@@ -41,6 +45,47 @@ const KASU_LEKUZKO_MUGIMENDU_ETA_KOKAPENA: readonly Kasua[] = [
   "nongo"
 ] as const;
 
+<<<<<<< HEAD
+=======
+// Excepciones inanimadas comunes que aceptan con naturalidad NORI / NORENTZAT
+const NORI_NORENTZAT_BIZIGABE_BAIMENDUAK = new Set([
+  "herri",
+  "hiri",
+]);
+
+// Sustantivos comunes inanimados (lugar y tiempo) que encajan bien en NON / NONDIK / NORA / NORANTZ / NORAINO
+const LEKU_ETA_DENBORA_BIZIGABE_BAIMENDUAK = new Set([
+  "bulego", "parke", "denda", "taberna", "jatetxe", "ospitale",
+"unibertsitate", "gela", "sukalde", "komun", "baso", "hondartza",
+"zelai", "plaza", "zubi", "geltoki", "aste", "hilabete",
+"urte", "goiz", "arratsalde"
+]);
+
+// Sustantivos comunes inanimados que pueden actuar como agente/causa en NORK con naturalidad
+const NORK_BIZIGABE_BAIMENDUAK = new Set([
+  "haize",
+  "euri",
+  "ekaitz",
+  "elur",
+  "eguzki",
+  "su",
+  "ura",
+  "ur",
+  "tximista",
+  "trumoia",
+]);
+
+const DENBORA_BIZIGABE_BAIMENDUAK = new Set([
+  'aste',
+  'hilabete',
+  'urte',
+  'goiz',
+  'arratsalde',
+  'egun',
+  'gau',
+]);
+
+>>>>>>> main
 
 
 export interface PraktikaItem {
@@ -232,6 +277,7 @@ export const FORMAK_BEREZIAK: Record<string, FormaDeclinadaMap> = {
   },
 };
 
+<<<<<<< HEAD
 const ZERTAZ_INANIMATU_BAIMENDUAK = new Set([
   'arazo',
   'galdera',
@@ -266,6 +312,8 @@ const NOREKIN_INANIMATU_BAIMENDUAK = new Set([
   'sagar',
 ]);
 
+=======
+>>>>>>> main
 
 export function deklinatu(
   raiz: string,
@@ -458,6 +506,7 @@ export function esCombinacionValida(
   kasua: Kasua,
   zenbakia: Zenbakia
 ): boolean {
+<<<<<<< HEAD
   const esAnimado = !Boolean(hitza.bizigabe);
   const esLeku = Boolean(hitza.leku);
   const esDenbora = Boolean(hitza.denbora);
@@ -466,6 +515,11 @@ export function esCombinacionValida(
   const hartzaileBaimendua = Boolean(hitza.hartzaile_baimendua);
   const esTresnaGarraioa = Boolean(hitza.tresna_garraioa);
 
+=======
+  const esAnimado =
+    'biziduna' in hitza ? Boolean(hitza.biziduna) : !(hitza as any).bizigabe;
+  const esLeku = Boolean((hitza as any).leku);
+>>>>>>> main
   const formaLimpia = hitza.eu.trim().toLowerCase();
 
   // hura / haiek solo en erakusleak, nunca en pertsonaIzenOrdaina
@@ -500,12 +554,20 @@ export function esCombinacionValida(
     if (zenbakia !== 'mugagabea') {
       return false;
     }
+<<<<<<< HEAD
     if (esLeku) {
       if (['nork', 'zertaz', 'nori', 'norentzat'].includes(kasua)) {
+=======
+
+    // Topónimo/lugar (leku = true): evitamos casos raros como nork o zertaz
+    if (esLeku) {
+      if (kasua === 'nork' || kasua === 'zertaz' || kasua === 'nori' || kasua === 'norentzat') {
+>>>>>>> main
         return false;
       }
       return true;
     }
+<<<<<<< HEAD
     if (kasua === 'zertaz') {
       return false;
     }
@@ -555,17 +617,62 @@ if (kasua === 'zertaz') {
 }
 
     // 5. Casos locativos: lugar (leku) o tiempo (denbora)
+=======
+
+    // Nombre de persona (leku = false, esAnimado = true): evitamos zertaz
+    if (kasua === 'zertaz') {
+      return false;
+    }
+
+    return true;
+  }
+
+  // Reglas para nombres comunes INANIMADOS (izenArrunta + !esAnimado)
+  if (hitza.mota === HITZ_MOTAK.IZEN_ARRUNTA && !esAnimado) {
+    // 1. NORK solo en causas/fuerzas naturales permitidas (y no en lugares)
+    if (kasua === 'nork') {
+      return !esLeku && NORK_BIZIGABE_BAIMENDUAK.has(formaLimpia);
+    }
+
+    // 2. NORI y NORENTZAT bloqueados salvo excepciones puntuales
+    if (kasua === 'nori' || kasua === 'norentzat') {
+      return NORI_NORENTZAT_BIZIGABE_BAIMENDUAK.has(formaLimpia);
+    }
+
+    // 3. zertaz: mejor evitarlo en lugares en práctica estándar
+    if (kasua === 'zertaz' && esLeku) {
+      return false;
+    }
+
+    // 4. Casos locativos (non, nondik, nora, norantz, noraino, nongo)
+>>>>>>> main
     if (KASU_LEKUZKOAK.includes(kasua)) {
       if (esLeku) {
         return true;
       }
+<<<<<<< HEAD
       if (esDenbora) {
         return KASU_DENBORAZKOAK.includes(kasua);
+=======
+      // Si no es lugar, solo permitimos casos de movimiento/ubicación en palabras de tiempo marcadas
+      if (KASU_LEKUZKO_MUGIMENDU_ETA_KOKAPENA.includes(kasua)) {
+        return DENBORA_BIZIGABE_BAIMENDUAK.has(formaLimpia);
+>>>>>>> main
       }
       return false;
     }
   }
 
+<<<<<<< HEAD
+=======
+  // Reglas para nombres comunes ANIMADOS (izenArrunta + esAnimado)
+  if (hitza.mota === HITZ_MOTAK.IZEN_ARRUNTA && esAnimado) {
+    if (kasua === 'zertaz') {
+      return false;
+    }
+  }
+
+>>>>>>> main
   return true;
 }
 
@@ -627,4 +734,8 @@ export function dividirForma(
     sufijo,
     completa: sufijo ? `${raiz}-${sufijo}` : raiz,
   };
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> main
