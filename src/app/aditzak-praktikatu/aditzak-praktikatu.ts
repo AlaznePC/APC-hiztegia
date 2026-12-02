@@ -3,6 +3,7 @@ import { NorNork, Trinkoa } from '../hiztegia';
 import { ServiceHiztegia } from '../hiztegiService';
 import { AditzakPraktikatuFiltros } from './aditzak-praktikatu-filtros';
 import { AditzakPraktikatuPractica } from './aditzak-praktikatu-practica';
+import { OpcionesAditzak } from '../progresoPractica';
 
 export type Aditza = Trinkoa | NorNork;
 
@@ -15,8 +16,11 @@ export type Aditza = Trinkoa | NorNork;
 export class AditzakPraktikatu {
   readonly pantalla = signal<'cargando' | 'filtros' | 'practicando'>('cargando');
   aditzakAEstudiar: Aditza[] = [];
-  usarGauzak: boolean = true;
-  practicarDeclinacion: boolean = true;
+  opciones: OpcionesAditzak = {
+    usarGauzak: true,
+    practicarDeclinacion: true,
+  };
+  totalEjercicios: number = 0;
 
   constructor(public readonly serviceHiztegia: ServiceHiztegia) {
     effect(() => {
@@ -26,12 +30,12 @@ export class AditzakPraktikatu {
         this.pantalla.set('filtros');
       }
     });
-  }
+  } 
 
-  empezar(datos: { aditzak: Aditza[]; usarGauzak: boolean; practicarDeclinacion: boolean }): void {
+  empezar(datos: { aditzak: Aditza[]; opciones: OpcionesAditzak; total: number}): void {
     this.aditzakAEstudiar = datos.aditzak;
-    this.usarGauzak = datos.usarGauzak;
-    this.practicarDeclinacion = datos.practicarDeclinacion;
+    this.opciones = datos.opciones;
+    this.totalEjercicios = datos.total;
     this.pantalla.set('practicando');
   }
 
@@ -40,3 +44,4 @@ export class AditzakPraktikatu {
     this.pantalla.set('filtros');
   }
 }
+

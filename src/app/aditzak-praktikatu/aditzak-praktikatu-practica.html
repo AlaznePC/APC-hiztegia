@@ -2,7 +2,7 @@
     <p class="fs-2 text-center pb-2">
     @if(!acertado){
         {{this.fraseAAcertar[0]}} 
-        @if(practicarDeclinacion && 'objektu' in this.palabraSeleccionada){
+        @if(adivinarPronombres && 'objektu' in this.palabraSeleccionada){
             ______
         }   
         {{this.fraseAAcertar[1]}}
@@ -12,7 +12,7 @@
     }
     @else{
         {{this.fraseAAcertar[0]}} 
-        @if (practicarDeclinacion && 'objektu' in this.palabraSeleccionada && 'pertsona' in this.palabraSeleccionada){
+        @if (adivinarPronombres && 'objektu' in this.palabraSeleccionada && 'pertsona' in this.palabraSeleccionada){
         <strong class="text-center text-success fs-2">
            {{this.palabraSeleccionada.pertsona}}</strong>
         }   
@@ -25,7 +25,7 @@
 
     </p>
     @if (intentos > 0 && !acertado) {
-    @if(practicarDeclinacion && 'objektu' in this.palabraSeleccionada && 'pertsona' in this.palabraSeleccionada){
+    @if(adivinarPronombres && 'objektu' in this.palabraSeleccionada && 'pertsona' in this.palabraSeleccionada){
         <form class="input-group mb-3 w-100" (ngSubmit)="probar()">
             <input #primerInput type="text" class="form-control" name="izenordain" placeholder="izenordain"
                 [(ngModel)]="pronombreAPracticar">
@@ -48,7 +48,7 @@
     <p [class]="classTextoAcierto" [innerHTML]="textoAcierto"></p>
     @if (intentos === 0) {
         <p class="fs-4 text-center text-danger">La solución era:<br>
-            @if(practicarDeclinacion && 'pertsona' in this.palabraSeleccionada){
+            @if(adivinarPronombres && 'pertsona' in this.palabraSeleccionada){
             <b>{{this.palabraSeleccionada.pertsona}}</b><br>
             }
             <b>{{this.palabraSeleccionada.konjugaioa}}</b></p>
@@ -59,6 +59,6 @@
     @if (aditzakPendientes.length > 0) {
         <br><button class="btn btn-secondary" (click)="sacarPalabra()">Beste Hitz Bat</button>
     }
-    <p class="text-center">Palabras restantes: {{aditzakPendientes.length}} / {{aditzak.length}}</p>
+    <p class="text-center">Palabras restantes: {{aditzakPendientes.length}} / {{totalPalabras}}</p>
     <button class="btn btn-danger" (click)="reset.emit()">Reset</button>
 </div>

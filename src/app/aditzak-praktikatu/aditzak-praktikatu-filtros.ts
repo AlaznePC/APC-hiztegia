@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServiceHiztegia } from '../hiztegiService';
 import { NorNork, Trinkoa } from '../hiztegia';
 import type { Aditza } from './aditzak-praktikatu';
+import { borrarProgreso, claveAditzak, leerProgreso, OpcionesAditzak, OpcionesHiztegia, ProgresoPractica } from '../progresoPractica';
+import { AvisoContinuar } from '../aviso-continuar/aviso-continuar';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, AvisoContinuar],
   selector: 'app-aditzak-praktikatu-filtros',
   templateUrl: './aditzak-praktikatu-filtros.html',
 })
@@ -22,9 +24,11 @@ export class AditzakPraktikatuFiltros {
   ocultarHi = false;
   usarGauzak = true;
   practicarDeclinacion = false;
-  @Output() empezar = new EventEmitter<{ aditzak: Aditza[]; usarGauzak: boolean; practicarDeclinacion: boolean }>();
+  @Output() empezar = new EventEmitter<{ aditzak: Aditza[]; opciones: OpcionesAditzak; total: number }>();
+  progreso = signal<ProgresoPractica<OpcionesHiztegia> | null>(null);
+  avisoListaVacia = signal<string | null>(null);
 
-  constructor(public readonly serviceHiztegia: ServiceHiztegia) {}
+  constructor(public readonly serviceHiztegia: ServiceHiztegia) { }
 
   get trinkoAditzak(): string[] {
     const disponibles = new Set(this.serviceHiztegia.aditzTrikoak());
@@ -36,6 +40,12 @@ export class AditzakPraktikatuFiltros {
     return this.trinkoAditzak.length > 0 &&
       this.trinkoAditzak.every(aditza => this.arrayTrinkoak.includes(aditza));
   }
+
+  ngOnInit(): void {
+    this.progreso.set(leerProgreso('aditzak'));
+  }
+
+
 
   seleccionarTodosTrinkos(isChecked: boolean): void {
     const trinkoak = new Set(this.trinkoAditzak);
@@ -71,7 +81,7 @@ export class AditzakPraktikatuFiltros {
     this.filtrar();
   }
 
-    onChangeLaguntzaileModuak(modua: string, isChecked: boolean): void {
+  onChangeLaguntzaileModuak(modua: string, isChecked: boolean): void {
     const seleccionados = this.arrayLaguntzailakModuak;
     if (isChecked && !seleccionados.includes(modua)) {
       seleccionados.push(modua);
@@ -129,9 +139,37 @@ export class AditzakPraktikatuFiltros {
     if (this.aditzakAEstudiar.length > 0) {
       this.empezar.emit({
         aditzak: [...this.aditzakAEstudiar],
-        usarGauzak: this.usarGauzak,
-        practicarDeclinacion: this.practicarDeclinacion
+        opciones: {
+          usarGauzak: this.usarGauzak,
+          practicarDeclinacion: this.practicarDeclinacion
+        },
+        total: this.aditzakAEstudiar.length
       });
     }
+  }
+
+  descartar() {
+    borrarProgreso('aditzak');
+    this.progreso.set(null);
+  }
+  continuar(progreso: ProgresoPractica<OpcionesHiztegia>) {
+    
+    const pendientes = new Set(progreso.pendientes);
+    const palabrasPendientes = this.aditzakAEstudiar
+      .filter(aditza => pendientes.has(claveAditzak(aditza)));
+
+    const opciones = {
+      usarGauzak: this.usarGauzak,
+      practicarDeclinacion: this.practicarDeclinacion
+    };
+
+    if (palabrasPendientes.length === 0) {
+      this.progreso.set(null);
+      borrarProgreso('aditzak');
+      this.avisoListaVacia.set('No quedan palabras pendientes para continuar.');
+      return;
+    }
+    this.avisoListaVacia.set(null);
+    this.empezar.emit({ aditzak: palabrasPendientes, opciones: opciones, total: progreso.total});
   }
 }

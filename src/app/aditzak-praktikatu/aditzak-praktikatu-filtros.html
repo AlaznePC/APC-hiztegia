@@ -1,3 +1,11 @@
+@if (progreso(); as p) {
+  <app-aviso-continuar
+    [pendientes]="p.pendientes.length"
+    [total]="p.total"
+    (continuar)="continuar(p)"
+    (descartar)="descartar()" />
+}
+
 <div class="card p-3">
     <h1 class="text-primary text-center">Aditzak a estudiar</h1>
     <hr>

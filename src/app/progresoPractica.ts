@@ -1,3 +1,5 @@
+import { Aditza } from "./aditzak-praktikatu/aditzak-praktikatu";
+
 export type TipoPractica = 'hiztegia' | 'aditzak' | 'deklinabidea';
 
 export interface ProgresoPractica<O> {
@@ -79,3 +81,17 @@ export function borrarProgreso(tipo: TipoPractica): void {
         console.error('Error al borrar el progreso', e);
     }
 }
+
+export function claveAditzak(aditza: Aditza): string {
+    // SI ES UN TRINKO: aditza|denbora|pertsona|objektu
+    
+    if ('pertsona' in aditza) {
+      return `${aditza.aditza}|${aditza.denbora}|${aditza.pertsona}|${aditza.objektu ?? ''}`;
+      
+    } 
+    // SI ES UN NOR-NORK: aditza|denbora|modua|nork|nor
+    else if ('modua' in aditza) {
+      return `${aditza.aditza}|${aditza.denbora}|${aditza.modua}|${aditza.nork ?? ''}|${aditza.nor ?? ''}`;
+    }
+    return "";
+  }

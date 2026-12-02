@@ -6,11 +6,11 @@
             }
             @case ('filtros') {
                 <app-aditzak-praktikatu-filtros
-                    (empezar)="empezar({ aditzak: $event.aditzak, usarGauzak: $event.usarGauzak, practicarDeclinacion: $event.practicarDeclinacion })" />
+                    (empezar)="empezar({ aditzak: $event.aditzak,opciones: $event.opciones, total: $event.total })" />
             }
             @case ('practicando') {
                 <app-aditzak-praktikatu-practica
-                    [aditzak]="aditzakAEstudiar" [usarGauzak]="usarGauzak" [practicarDeclinacion]="practicarDeclinacion"
+                    [aditzak]="aditzakAEstudiar" [opciones]="opciones" [total]="totalEjercicios"
                     (reset)="reset()" />
             }
         }

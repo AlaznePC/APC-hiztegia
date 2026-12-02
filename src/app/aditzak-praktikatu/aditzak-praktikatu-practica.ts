@@ -4,6 +4,8 @@ import { NorNork, Trinkoa } from '../hiztegia';
 import type { Aditza } from './aditzak-praktikatu';
 import { ServiceHiztegia } from '../hiztegiService';
 import { elegirSinRepetir, recordarReciente } from '../utilidades';
+import { borrarProgreso, claveAditzak, guardarProgreso, OpcionesAditzak } from '../progresoPractica';
+
 
 @Component({
   imports: [FormsModule],
@@ -13,8 +15,11 @@ import { elegirSinRepetir, recordarReciente } from '../utilidades';
 export class AditzakPraktikatuPractica implements OnInit {
   @ViewChild('primerInput') primerInput?: ElementRef<HTMLInputElement>;
   @Input() aditzak: Aditza[] = [];
-  @Input() usarGauzak: boolean = true;
-  @Input() practicarDeclinacion: boolean = true;
+  @Input() opciones: OpcionesAditzak = {
+    usarGauzak: true,
+    practicarDeclinacion: true
+  };
+  @Input() total: number = 0;
   @Output() reset = new EventEmitter<void>();
 
   aditzakPendientes: Aditza[] = [];
@@ -31,6 +36,8 @@ export class AditzakPraktikatuPractica implements OnInit {
   pronombreAPracticar = '';
   classTextoAcierto = 'text-center';
   recientes: Aditza[] = [];  
+  totalPalabras = 0;
+
 
   constructor(public readonly serviceHiztegia: ServiceHiztegia) {}
 
@@ -40,8 +47,18 @@ export class AditzakPraktikatuPractica implements OnInit {
 
   ngOnInit(): void {
     this.aditzakPendientes = [...this.aditzak];
-    this.modoGauzak = this.usarGauzak;
-    this.adivinarPronombres = this.practicarDeclinacion;
+    this.modoGauzak = this.opciones.usarGauzak;
+    this.adivinarPronombres = this.opciones.practicarDeclinacion;
+    const claves = this.aditzakPendientes.map(aditza => claveAditzak(aditza));
+    this.totalPalabras = this.total;
+    guardarProgreso({
+          version: 1,
+          tipo: 'aditzak',
+          guardadoEn: Date.now(),
+          opciones: this.opciones,
+          pendientes: claves,
+          total: this.total,
+        });
     this.sacarPalabra();
   }
 
@@ -53,7 +70,7 @@ export class AditzakPraktikatuPractica implements OnInit {
 
       this.palabraSeleccionada = elegirSinRepetir(this.aditzakPendientes, this.recientes);
       this.recientes = recordarReciente(this.recientes, this.palabraSeleccionada);
-      if ('pertsona' in this.palabraSeleccionada) {
+    if ('pertsona' in this.palabraSeleccionada) {
       this.modo = 'trikoa';
     } else if ('nor' in this.palabraSeleccionada && 'nork' in this.palabraSeleccionada) {
       this.modo = 'norNork';
@@ -169,23 +186,33 @@ export class AditzakPraktikatuPractica implements OnInit {
     if (this.intentos <= 0) {
       return;
     }
-    var pronombreAcerdado = true;
+    var pronombreAcertado = true;
     this.acertado = this.palabraIntroducida.trim().toLowerCase() ===
       this.palabraSeleccionada.konjugaioa.toLowerCase();
 
       // el pronombre declinado solo se pide para los trinkos transitivos si el modo está activado
-    if(this.practicarDeclinacion && 'objektu' in this.palabraSeleccionada && 'pertsona' in this.palabraSeleccionada){
-          pronombreAcerdado = this.pronombreAPracticar.trim().toLowerCase() ===
-      this.palabraSeleccionada.pertsona.toLowerCase();
+    if(this.adivinarPronombres && 'objektu' in this.palabraSeleccionada && 'pertsona' in this.palabraSeleccionada){
+        pronombreAcertado = this.pronombreAPracticar.trim().toLowerCase() ===
+        this.palabraSeleccionada.pertsona.toLowerCase();
       
     }
-    if (this.acertado && pronombreAcerdado) {
+    if (this.acertado && pronombreAcertado) {
       this.textoAcierto = '<strong>Oso ondo!</strong><br>';
       this.classTextoAcierto = 'text-center text-success fw-bold fs-2';
       this.aditzakPendientes.splice(this.aditzakPendientes.indexOf(this.palabraSeleccionada), 1);
       this.palabraIntroducida = '';
+      var claves = this.aditzakPendientes.map(aditza => claveAditzak(aditza));
+      guardarProgreso({
+          version: 1,
+          tipo: 'aditzak',
+          guardadoEn: Date.now(),
+          opciones: this.opciones,
+          pendientes: claves,
+          total: this.total,
+        });
       if (this.aditzakPendientes.length === 0) {
         this.textoAcierto = 'Zorionak!<br> Has adivinado todas las palabras.';
+        borrarProgreso('aditzak');
       }
       return;
     }
