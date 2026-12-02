@@ -3,6 +3,7 @@ import { ServiceHiztegia } from '../hiztegiService';
 import { Hitz } from '../hiztegia';
 import { HiztegiaPraktikatuFiltros } from './hiztegia-praktikatu-filtros';
 import { HiztegiaPraktikatuPractica } from './hiztegia-praktikatu-practica';
+import { OpcionesHiztegia } from '../progresoPractica';
 
 @Component({
   imports: [HiztegiaPraktikatuFiltros, HiztegiaPraktikatuPractica],
@@ -12,9 +13,15 @@ import { HiztegiaPraktikatuPractica } from './hiztegia-praktikatu-practica';
 })
 export class HiztegiaPraktikatu {
   pantalla = signal<'cargando' | 'filtros' | 'practicando'>('cargando');
-  sesionPractica: { palabras: Hitz[]; modo: string; modoExamen: boolean } = {
+  sesionPractica: { palabras: Hitz[]; opciones : OpcionesHiztegia ; total: number; modoExamen: boolean } = {
   palabras: [],
-  modo: 'Euskara',
+  opciones: {
+    modo: 'Euskara',
+    nivel: 'Todos',
+    ikasturtea: 'Todos',
+    fecha: 'Todos'
+  },
+  total: 0,
   modoExamen: false,
 };
 
@@ -27,7 +34,7 @@ export class HiztegiaPraktikatu {
     });
   }
 
-  public empezarPractica(sesion: { palabras: Hitz[]; modo: string; modoExamen: boolean }): void {
+  public empezarPractica(sesion: { palabras: Hitz[]; opciones: OpcionesHiztegia; total: number;  modoExamen: boolean }): void {
     this.sesionPractica = sesion;
     this.pantalla.set('practicando');
   }

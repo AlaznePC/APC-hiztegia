@@ -1,7 +1,8 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Hitz, ResultadoExamen } from '../hiztegia';
-import { elegirSinRepetir, esCorrecta, recordarReciente } from '../utilidades';
+import { elegirSinRepetir, esCorrecta, normalizar, recordarReciente } from '../utilidades';
+import { borrarProgreso, guardarProgreso, OpcionesHiztegia } from '../progresoPractica';
 
 const palabraVacia = (): Hitz => ({ eu: '', es: [], maila: '', ikasturtea: 0, data: '' });
 
@@ -12,9 +13,16 @@ const palabraVacia = (): Hitz => ({ eu: '', es: [], maila: '', ikasturtea: 0, da
 })
 export class HiztegiaPraktikatuPractica implements OnInit {
   @ViewChild('primerInput') primerInput?: ElementRef<HTMLInputElement>;
-  @Input() modo = 'Euskara';
   @Input() palabrasAEstudiar: Hitz[] = [];
-  @Input() modoExamen: boolean = false;;
+  @Input() modoExamen: boolean = false;
+  @Input() total: number = 0;
+  @Input() opciones: OpcionesHiztegia = {
+    modo: 'Euskara',
+    nivel: 'Todos',
+    ikasturtea: 'Todos',
+    fecha: 'Todos'
+  };
+  modo: string = 'Euskara';
   palabraSeleccionada: Hitz = palabraVacia();
   nPalabras = 0;
   palabraIntroducida = '';
@@ -28,11 +36,25 @@ export class HiztegiaPraktikatuPractica implements OnInit {
   falladas = 0;
   listaAciertosYFallos: ResultadoExamen[] = [];
   recientes: Hitz[] = [];
+  pendientes: string[] = [];
   @Output() reset = new EventEmitter<void>();
 
   ngOnInit(): void {
+    this.modo = this.opciones.modo;
     this.palabrasAEstudiar = [...this.palabrasAEstudiar];
-    this.nPalabras = this.palabrasAEstudiar.length;
+    this.nPalabras = this.total;
+    this.pendientes = this.palabrasAEstudiar.map(p => normalizar(p.eu));
+    if(!this.modoExamen){
+      guardarProgreso({
+      version: 1,
+      tipo: 'hiztegia',
+      guardadoEn: Date.now(),
+      opciones: this.opciones,
+      pendientes: this.pendientes,
+      total: this.total,
+    });
+    }
+    
     this.sacarPalabra();
   }
 
@@ -98,17 +120,31 @@ export class HiztegiaPraktikatuPractica implements OnInit {
       this.solucion = this.respuestaTotal;
       this.classTextoAcierto = 'text-center text-success fw-bold fs-2';
       this.palabrasAEstudiar.splice(this.palabrasAEstudiar.indexOf(this.palabraSeleccionada), 1);
+      this.pendientes.splice(this.pendientes.indexOf(normalizar(this.palabraSeleccionada.eu) ), 1);
       this.palabraIntroducida = '';
 
       if (this.modoExamen) {
         this.listaAciertosYFallos.push({ palabra: this.palabraSeleccionada, acertado: true });
+      }
+      else{
+        guardarProgreso({
+          version: 1,
+          tipo: 'hiztegia',
+          guardadoEn: Date.now(),
+          opciones: this.opciones,
+          pendientes: this.pendientes,
+          total: this.total,
+        });
       }
 
       if (this.palabrasAEstudiar.length === 0) {
         this.textoFin = this.modoExamen
           ? `Azterketa bukatuta!<br>Asmatutakoak: ${this.nPalabras - this.falladas} / ${this.nPalabras}`
           : 'Zorionak!<br> Has adivinado todas las palabras.';
-      }
+        if(!this.modoExamen){
+          borrarProgreso('hiztegia');}
+      
+        }
       return;
     }
 

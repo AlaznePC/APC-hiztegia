@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ServiceHiztegia } from '../hiztegiService';
 import { Hitz } from '../hiztegia';
 import { agruparPorEu, etiquetaIkasturtea, formatearFecha, shuffle } from '../utilidades';
+import { OpcionesHiztegia } from '../progresoPractica';
 
 @Component({
   imports: [FormsModule],
@@ -19,10 +20,15 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
   modoExamen = false;
   nPalabrasExamen = 5;
   mostrarInfoExamen = false;
-
+  opciones: OpcionesHiztegia = {
+    modo: this.modo,
+    nivel: this.nivelSeleccionado, 
+    ikasturtea: this.ikasturteaSeleccionada,
+    fecha: this.fechaSeleccionada
+  };
 
   readonly formatearFecha = formatearFecha;
-  @Output() empezar = new EventEmitter<{ palabras: Hitz[]; modo: string; modoExamen: boolean }>();
+  @Output() empezar = new EventEmitter<{ palabras: Hitz[]; opciones: OpcionesHiztegia; total: number; modoExamen: boolean }>();
 
   @ViewChild('panelFiltros') panelFiltros!: ElementRef<HTMLElement>;
 
@@ -93,7 +99,15 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
     if (this.modoExamen) {
       listaPalabras = shuffle(listaPalabras).slice(0, this.palabrasRealesExamen);
     }
+    const total = listaPalabras.length;
 
-    this.empezar.emit({ palabras: listaPalabras, modo: this.modo, modoExamen: this.modoExamen });
+    this.opciones = {
+      modo: this.modo,
+      nivel: this.nivelSeleccionado,
+      ikasturtea: this.ikasturteaSeleccionada,
+      fecha: this.fechaSeleccionada
+    };
+
+    this.empezar.emit({ palabras: listaPalabras, opciones: this.opciones, total: total, modoExamen: this.modoExamen });
   }
 }
