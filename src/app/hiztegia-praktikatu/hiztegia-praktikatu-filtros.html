@@ -1,3 +1,11 @@
+@if (progreso(); as p) {
+  <app-aviso-continuar
+    [pendientes]="p.pendientes.length"
+    [total]="p.total"
+    (continuar)="continuar(p)"
+    (descartar)="descartar()" />
+}
+
 <div #panelFiltros class="card px-2 py-5">
     <div class="btn-group mb-3 w-100" role="group" aria-label="Basic radio toggle button group">
         <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" [(ngModel)]="modo"

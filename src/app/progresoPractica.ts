@@ -9,7 +9,6 @@ export interface ProgresoPractica<O> {
     total: number;               // los que había al empezar, para enseñar 312 de 490
 }
 
-// Hiztegia
 export interface OpcionesHiztegia {
     modo: string;                // 'Euskara' o 'Gaztelaina'
     nivel: string;
@@ -17,7 +16,6 @@ export interface OpcionesHiztegia {
     fecha: string;
 }
 
-// Aditzak: las dos opciones de la práctica
 export interface OpcionesAditzak {
     usarGauzak: boolean;
     practicarDeclinacion: boolean;
