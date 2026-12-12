@@ -1,10 +1,10 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Hitz, ResultadoExamen } from '../hiztegia';
-import { elegirSinRepetir, esCorrecta, normalizar, recordarReciente } from '../utilidades';
+import { elegirSinRepetir, esCorrecta, normalizar, recordarReciente, formatearFecha } from '../utilidades';
 import { borrarProgreso, guardarProgreso, OpcionesHiztegia } from '../progresoPractica';
 
-const palabraVacia = (): Hitz => ({ eu: '', es: [], maila: '', ikasturtea: 0, data: '' });
+const palabraVacia = (): Hitz => ({id:'', eu: '', es: [], maila: '', ikasturtea: 0, data: '' });
 
 @Component({
   imports: [FormsModule],
@@ -12,6 +12,8 @@ const palabraVacia = (): Hitz => ({ eu: '', es: [], maila: '', ikasturtea: 0, da
   templateUrl: './hiztegia-praktikatu-practica.html',
 })
 export class HiztegiaPraktikatuPractica implements OnInit {
+  readonly formatearFecha = formatearFecha;
+
   @ViewChild('primerInput') primerInput?: ElementRef<HTMLInputElement>;
   @Input() palabrasAEstudiar: Hitz[] = [];
   @Input() modoExamen: boolean = false;

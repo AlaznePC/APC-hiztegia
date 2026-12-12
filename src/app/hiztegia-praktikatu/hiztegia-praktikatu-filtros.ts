@@ -1,10 +1,12 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, OnInit, Output, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServiceHiztegia } from '../hiztegiService';
-import { Hitz } from '../hiztegia';
-import { agruparPorEu, etiquetaIkasturtea, formatearFecha, normalizar, shuffle } from '../utilidades';
+import { FiltrosHiztegia, Hitz } from '../hiztegia';
+import { agruparPorEu, etiquetaIkasturtea, formatearFecha, ikasturteaDesdeEtiqueta, normalizar, shuffle } from '../utilidades';
 import { borrarProgreso, leerProgreso, OpcionesHiztegia, ProgresoPractica } from '../progresoPractica';
 import { AvisoContinuar } from '../aviso-continuar/aviso-continuar';
+import { PalabrasUsadasService } from '../palabrasUsadasService';
+import { FiltrosService } from '../filtrosService';
 
 @Component({
   imports: [FormsModule, AvisoContinuar],
@@ -30,13 +32,19 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
     fecha: this.fechaSeleccionada
   };
   progreso = signal<ProgresoPractica<OpcionesHiztegia> | null>(null);
+  sinPalabrasSuficientes :boolean = false;
+  palabrasQueQuedan : number = 0;
 
   readonly formatearFecha = formatearFecha;
   @Output() empezar = new EventEmitter<{ palabras: Hitz[]; opciones: OpcionesHiztegia; total: number; modoExamen: boolean }>();
 
   @ViewChild('panelFiltros') panelFiltros!: ElementRef<HTMLElement>;
 
-  constructor(public readonly serviceHiztegia: ServiceHiztegia) { }
+  constructor(public readonly serviceHiztegia: ServiceHiztegia, 
+    public readonly palabrasUsadas: PalabrasUsadasService,
+  public readonly filtrosService : FiltrosService) {
+
+  }
 
   ngAfterViewInit(): void {
     this.panelFiltros.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -44,7 +52,9 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
 
   ngOnInit(): void {
     this.progreso.set(leerProgreso('hiztegia'));
-    this.ikasturteaSeleccionada = this.serviceHiztegia.ikasturteaActual();
+    this.nivelSeleccionado = this.filtrosService.filtros().maila;
+    this.ikasturteaSeleccionada = etiquetaIkasturtea(this.filtrosService.filtros().ikasturtea);
+    this.fechaSeleccionada = this.filtrosService.filtros().data;
     this.filtrar();
   }
 
@@ -86,6 +96,7 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
   }
 
   public filtrar(): void {
+     this.sinPalabrasSuficientes = false;
     this.palabrasFiltradas = this.palabrasDeNivelYCurso().filter(p =>
       this.fechaSeleccionada === 'Todos' || p.data === this.fechaSeleccionada
     );
@@ -98,10 +109,18 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
   }
 
   public iniciarPractica(): void {
+    this.sinPalabrasSuficientes = false;
     let listaPalabras: Hitz[] = agruparPorEu(this.palabrasFiltradas);
 
     if (this.modoExamen) {
+      listaPalabras = this.palabrasUsadas.filtrarDisponibles(listaPalabras);
+      if(listaPalabras.length < this.palabrasRealesExamen){
+        this.palabrasQueQuedan = listaPalabras.length;
+        this.sinPalabrasSuficientes = true;        
+        return;
+      }
       listaPalabras = shuffle(listaPalabras).slice(0, this.palabrasRealesExamen);
+      this.palabrasUsadas.registrar(listaPalabras);
     }
     const total = listaPalabras.length;
 
@@ -112,6 +131,15 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
       fecha: this.fechaSeleccionada
     };
 
+    const filtros :FiltrosHiztegia = {
+      maila: this.nivelSeleccionado,
+      ikasturtea: ikasturteaDesdeEtiqueta(this.ikasturteaSeleccionada),
+      data: this.fechaSeleccionada
+    }
+
+    this.filtrosService.guardarFiltros(filtros);
+
+    console.log(listaPalabras);
     this.empezar.emit({ palabras: listaPalabras, opciones: this.opciones, total: total, modoExamen: this.modoExamen });
   }
   descartar() {
@@ -138,6 +166,8 @@ export class HiztegiaPraktikatuFiltros implements AfterViewInit, OnInit {
     const pendientes = new Set(progreso.pendientes);
     const palabrasPendientes = agruparPorEu(this.palabrasFiltradas)
       .filter(palabra => pendientes.has(normalizar(palabra.eu)));
+
+
 
     this.opciones = {
       modo: this.modo,

@@ -1,4 +1,4 @@
-import type { Hitz } from './hiztegia';
+import type { FiltrosHiztegia, Hitz } from './hiztegia';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
@@ -13,6 +13,12 @@ export function formatearFecha(iso: string): string {
 export function etiquetaIkasturtea(ikasturtea: number): string {
   return `${ikasturtea}-${String(ikasturtea + 1).slice(-2)}`;
 }
+
+/** '2026-27' -> 2026 */
+export function ikasturteaDesdeEtiqueta(ikasturtea: string): number {
+  return Number(ikasturtea.split('-')[0]);
+}
+
 
 /** Curso en el que estamos: de septiembre a diciembre empieza este año; el resto del año, el anterior. */
 export function ikasturteaPorDefecto(hoy = new Date()): number {
@@ -107,3 +113,9 @@ export function recordarReciente<T>(recientes: T[], elemento: T, max = PALABRAS_
   }
   return recientes;
 }
+
+  export const filtrosPorDefecto : FiltrosHiztegia = {
+          maila: "Todos",           
+          ikasturtea: ikasturteaPorDefecto(),      
+          data: "Todos"  
+      }

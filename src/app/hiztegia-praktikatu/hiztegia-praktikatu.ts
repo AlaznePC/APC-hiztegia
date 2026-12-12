@@ -4,6 +4,7 @@ import { Hitz } from '../hiztegia';
 import { HiztegiaPraktikatuFiltros } from './hiztegia-praktikatu-filtros';
 import { HiztegiaPraktikatuPractica } from './hiztegia-praktikatu-practica';
 import { OpcionesHiztegia } from '../progresoPractica';
+import { PalabrasUsadasService } from '../palabrasUsadasService';
 
 @Component({
   imports: [HiztegiaPraktikatuFiltros, HiztegiaPraktikatuPractica],
@@ -25,7 +26,7 @@ export class HiztegiaPraktikatu {
   modoExamen: false,
 };
 
-  public constructor(public readonly serviceHiztegia: ServiceHiztegia) {
+  public constructor(public readonly serviceHiztegia: ServiceHiztegia, public readonly palabrasUsadas: PalabrasUsadasService) {
     effect(() => {
       const palabras = this.serviceHiztegia.hiztegia();
       if (palabras.length > 0) {

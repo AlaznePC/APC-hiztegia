@@ -37,31 +37,50 @@
     }
     <p [class]="classTextoFin" [innerHTML]="textoFin"></p>
 </div>
+@if (modoExamen && palabrasAEstudiar.length === 0) {
+<ul class="list-group mt-3">
+    @for (item of listaAciertosYFallos; track $index) {
+    <li class="list-group-item d-flex justify-content-between align-items-center"
+        [class.list-group-item-success]="item.acertado" [class.list-group-item-danger]="!item.acertado">
+        <span>
+            <strong>{{ item.palabra.eu }}
+                @if (item.palabra.eu_alt != null && item.palabra.eu_alt.length > 0){
+                / {{item.palabra.eu_alt.join(' / ').toLowerCase()}}
+                }</strong> = {{ item.palabra.es.join(' / ') }}
+            @if(item.palabra.notaes){
+            ({{item.palabra.notaes}})
+            }
+        </span>
+        <span>{{ item.acertado ? '✅' : '❌' }}</span>
+    </li>
+    }
+</ul>
+}
 <hr>
 <div class="d-grid gap-2">
     @if (palabrasAEstudiar.length > 0 && (!modoExamen || acertado || intentos === 0)) {
     <button class="btn btn-secondary" (click)="sacarPalabra()">Beste Hitz Bat</button>
     }
-
     <p class="text-center">Palabras restantes: {{palabrasAEstudiar.length}} / {{nPalabras}}</p>
-    <button class="btn btn-danger" (click)="reset.emit()">Reset</button>
-    @if (modoExamen && palabrasAEstudiar.length === 0) {
-    <ul class="list-group mt-3">
-        @for (item of listaAciertosYFallos; track $index) {
-        <li class="list-group-item d-flex justify-content-between align-items-center"
-            [class.list-group-item-success]="item.acertado" [class.list-group-item-danger]="!item.acertado">
-            <span>
-                <strong>{{ item.palabra.eu }}
-                    @if (item.palabra.eu_alt != null && item.palabra.eu_alt.length > 0){
-                    / {{item.palabra.eu_alt.join(' / ').toLowerCase()}}
-                    }</strong> = {{ item.palabra.es.join(' / ') }}
-                @if(item.palabra.notaes){
-                ({{item.palabra.notaes}})
-                }
-            </span>
-            <span>{{ item.acertado ? '✅' : '❌' }}</span>
-        </li>
-        }
-    </ul>
+    <div class="d-flex flex-wrap justify-content-center gap-2 my-3">
+        <span
+            class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 fs-6 fw-normal">
+            <strong class="fw-semibold">Nivel:</strong> {{ opciones.nivel }}
+        </span>
+
+        <span
+            class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 fs-6 fw-normal">
+            <strong class="fw-semibold">Fecha:</strong> {{ opciones.fecha === 'Todos' ? opciones.fecha :
+            formatearFecha(opciones.fecha) }}
+        </span>
+
+        <span
+            class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 fs-6 fw-normal">
+            <strong class="fw-semibold">Curso:</strong> {{ opciones.ikasturtea }}
+        </span>
+    </div>
+    @if((modoExamen && palabrasAEstudiar.length == 0) || !modoExamen){
+    <button class="btn btn-info" (click)="reset.emit()">Reset</button>
     }
+
 </div>

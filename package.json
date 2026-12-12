@@ -1,6 +1,6 @@
 {
   "name": "apc-hiztegia",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "type": "module",
   "scripts": {
     "build": "ng build --configuration production",
@@ -23,6 +23,7 @@
     "@angular/router": "^22.2.3",
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
     "@supabase/supabase-js": "^2.119.0",
+    "bootstrap-icons": "^1.13.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

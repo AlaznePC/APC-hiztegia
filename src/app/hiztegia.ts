@@ -1,5 +1,5 @@
 export interface Hitz {
-    id?: string,
+    id: string,
     eu: string,
     eu_alt?: string[],
     notaeu?: string | null,
@@ -11,6 +11,12 @@ export interface Hitz {
 }
 
 export type NuevaHitz = Omit<Hitz, 'id'>;
+
+export interface FiltrosHiztegia {
+  maila: string,           
+  ikasturtea: number,      
+  data: string  
+}
 
 // Formas "antiguas" de los verbos: el servicio las sigue ofreciendo para que
 // las pantallas de verbos no cambien, aunque en la base de datos estén unificados.

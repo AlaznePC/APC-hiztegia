@@ -63,9 +63,6 @@
                     aria-label="Qué significa Modo Examen"
                     title="Selecciona un número limitado de palabras al azar según los filtros">
                     <i class="bi bi-info-circle"></i>
-                    @if (!mostrarInfoExamen) {
-                        <span class="small">(?)</span>
-                    }
                 </button>
             </div>
 
@@ -94,7 +91,18 @@
         }
         <p class="mb-0">Número de palabras{{ modoExamen ? ' disponibles' : '' }}: <strong>{{ nPalabras }}</strong></p>
     </div>
-
+    @if(sinPalabrasSuficientes){
+        <div class="alert alert-warning" role="alert">
+        <div class="alert-heading d-flex align-items-center gap-2"><i class="bi bi-exclamation-triangle"></i>No quedan suficientes palabras</div>
+        <p class="mb-2"> Quedan {{palabrasQueQuedan}} palabras sin usar y el examen necesita {{palabrasRealesExamen}}.</p>
+        <p class="mb-2"> Si reinicias, todas las palabras vuelven a estar disponibles.</p>
+            <div class="d-flex gap-2 justify-content-end">
+             <button class="btn btn-outline-secondary btn-sm" (click)="sinPalabrasSuficientes = false">Cancelar</button>
+             <button class="btn btn-warning btn-sm" (click)="palabrasUsadas.reiniciar(); sinPalabrasSuficientes = false">Reiniciar Palabras</button>
+            </div>
+        
+        </div>
+    }
     @if (nPalabras > 0) {
     <button class="btn btn-danger w-100" (click)="iniciarPractica()">Hasi</button>
     } @else {

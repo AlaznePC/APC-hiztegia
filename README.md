@@ -17,9 +17,9 @@ Empecé este proyecto por mi cuenta para practicar euskera. Las herramientas que
 
 ## Funcionalidades
 
-- **Hiztegia Praktikatu:** ejercicios en euskera o castellano, filtrados por nivel, curso y fecha. Acepta los distintos significados y variantes de una palabra. Incluye un **modo examen**: eliges cuántas palabras (se seleccionan al azar entre las filtradas), tienes tres intentos por palabra sin repetir las falladas, y al final ves tu nota y la lista de aciertos y fallos.
+- **Hiztegia Praktikatu:** ejercicios en euskera o castellano, filtrados por nivel, curso y fecha. Recuerda los últimos filtros usados y muestra el nivel, la fecha y el curso elegidos durante la práctica. Acepta los distintos significados y variantes de una palabra. Incluye un **modo examen**: eliges cuántas palabras (se seleccionan al azar entre las filtradas), tienes tres intentos por palabra sin repetir las falladas, y al final ves tu nota y la lista de aciertos y fallos. Las palabras que han salido en un examen no se repiten en los siguientes mientras no se recargue la página (pensado para exámenes de clase en competición). El examen no se puede retomar. La práctica normal guarda su progreso en el navegador para poder continuarla.
 - **Hiztegia:** consulta del vocabulario con filtros y búsqueda por euskera, variantes, castellano, nivel o fecha.
-- **Aditzak Praktikatu:** práctica de verbos trinkoak y auxiliares, con selección de verbos y tiempos (presente y pasado) y opción de excluir las formas de hi/hik.
+- **Aditzak Praktikatu:** práctica de verbos trinkoak y auxiliares, con selección de verbos y tiempos (presente y pasado) y opción de excluir las formas de hi/hik. Guarda el progreso en el navegador para poder continuar una práctica a medias.
 - **Aditza Taulak:** tablas de conjugación, con opción de cambiar el orden ni/zu y ocultar las formas de hi/hik.
 - **Deklinabide Praktikatu:** práctica de declinación de nombres en casos gramaticales, relacionales y de lugar.
 - **Deklinabide Taulak:** tablas de declinación por caso y número para nombres comunes y propios, pronombres personales y demostrativos.
@@ -30,6 +30,7 @@ Empecé este proyecto por mi cuenta para practicar euskera. Las herramientas que
 
 - Angular y TypeScript
 - Supabase (base de datos y autenticación)
+- localStorage del navegador (filtros de Hiztegia Praktikatu y progreso de las prácticas)
 - Bootstrap
 - Vitest
 - Netlify (despliegue)
@@ -95,10 +96,6 @@ Los archivos generados se guardan en `dist/`.
 ```bash
 npm test
 ```
-
-## Próximos pasos
-
-- Guardar el progreso de la práctica en localstorage para poder recuperarla.
 
 ## Licencia
 
