@@ -48,15 +48,32 @@ function variantesDeGenero(texto: string): string[] {
   return [texto.replace(m[0], base), texto.replace(m[0], femenino)];
 }
 
+function variantesEnEuskera(hitz: string): string[]{
+  const palabraTrim = hitz.trim();
+  const tieneNor1 = palabraTrim.endsWith("(a)");
+  const tieneNor2 = palabraTrim.endsWith("(ra)");
+  if(tieneNor1 || tieneNor2){
+    const base = palabraTrim.split("(")[0];
+    const num = tieneNor1 ? 2 : 3;
+    const final = palabraTrim.slice(-num,-1);
+    return [base, base+final];
+  }
+  else{
+    return [palabraTrim];
+  }
+}
+
 /** Todas las respuestas que se darán por buenas para una lista de significados. */
 export function formasValidas(textos: string[]): Set<string> {
   const set = new Set<string>();
   for (const t of textos) {
-    set.add(normalizar(t));
+    set.add(normalizar(t)); // Se aceptan varias palabras separadas con /, se eliminan los parentesis
     for (const v of variantesDeGenero(t)) set.add(normalizar(v));
     for (const parte of t.split('/')) {            // "actor/actriz", "hilabete / hil"
-      const n = normalizar(parte);
-      if (n.length >= 3) set.add(n);
+      for (const e of variantesEnEuskera(parte)){ // katu(a) -> katu / katua
+          const n = normalizar(e);
+          if (n.length >= 2) set.add(n); // Palabras de menos de dos letras no se aceptan
+      }
     }
   }
   return set;

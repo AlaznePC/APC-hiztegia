@@ -153,6 +153,10 @@ export class AditzakPraktikatuFiltros {
     this.progreso.set(null);
   }
   continuar(progreso: ProgresoPractica<OpcionesHiztegia>) {
+
+    const trinkoak: Trinkoa[] = this.serviceHiztegia.trinkoak();
+    const auxiliarrak: NorNork[] = this.serviceHiztegia.auxiliarrak();
+    this.aditzakAEstudiar = [...trinkoak, ...auxiliarrak];
     
     const pendientes = new Set(progreso.pendientes);
     const palabrasPendientes = this.aditzakAEstudiar

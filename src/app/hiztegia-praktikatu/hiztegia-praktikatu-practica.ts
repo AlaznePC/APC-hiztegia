@@ -115,6 +115,9 @@ export class HiztegiaPraktikatuPractica implements OnInit {
     const aceptadas = this.modo === 'Euskara'
       ? this.palabraSeleccionada.es
       : [this.palabraSeleccionada.eu, ...(this.palabraSeleccionada.eu_alt ?? [])];
+
+      
+
     this.acertado = esCorrecta(aceptadas, this.palabraIntroducida);
 
     if (this.acertado) {
